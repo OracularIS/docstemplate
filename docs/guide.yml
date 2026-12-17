@@ -11,6 +11,8 @@ colors:
   dark: "#2dd4bf"
 
 # Optional: the product's logo, an SVG in this folder, shown in the header after "Smart IS /".
+# Use the product's own logo in its own colours. Without one the header shows a default mark in
+# the accent colour.
 # logo: images/logo.svg
 
 # Optional: the home page's picture of the product, a PNG in this folder (name.dark.png beside it
