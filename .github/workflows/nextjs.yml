@@ -27,6 +27,8 @@ concurrency:
 jobs:
   # Build job
   build:
+    # The template itself has no site; a guide made from it publishes.
+    if: github.repository != 'OracularIS/docstemplate'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
