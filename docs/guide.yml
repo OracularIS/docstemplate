@@ -21,7 +21,8 @@ start: [tutorials/get-started, how-to/do-a-task]
 # Folders whose numbered lists are shown as steps (task pages).
 stepsIn: [tutorials, how-to]
 
-# Front matter keys allowed beyond title, summary, section, order, group, keywords and aliases.
+# Front matter keys allowed beyond title, summary, section, order, group, keywords, aliases and
+# since.
 extraKeys: []
 
 # The sidebar's sections, in order. A page names its section in its front matter. A section may
@@ -47,3 +48,16 @@ sections:
   - id: concepts
     label: Concepts
     icon: lightbulb
+
+# Optional: the guide's versions and languages, each first one at the guide's own address. Each
+# selector shows only when its list has two or more; see README.md, "Versions and languages".
+# versions:
+#   - id: "2"
+#     label: "2.x"
+#   - id: "1"
+#     label: "1.x"
+# languages:
+#   - id: en
+#     label: English
+#   - id: fr
+#     label: Français
