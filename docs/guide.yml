@@ -1,0 +1,49 @@
+# The guide's settings. Pages are the .md files beside this file; this file changes rarely.
+
+# The product, as the header ("Smart IS / <name>"), the browser tab and search engines show it.
+name: Product Name
+description: What this guide helps people do with the product, in one sentence.
+
+# The accent colour: links, the current page, buttons. Hex. The build checks that each one has
+# at least 4.5:1 contrast (WCAG AA) on its background.
+colors:
+  light: "#003564"
+  dark: "#8cbcf0"
+
+# Optional: the product's logo, an SVG in this folder, shown in the header after "Smart IS /".
+# logo: images/logo.svg
+
+# Optional: the home page's picture of the product, a PNG in this folder (name.dark.png beside it
+# is shown in dark mode), and up to four pages to start with, in order.
+# hero: images/product.png
+start: [tutorials/get-started, how-to/do-a-task]
+
+# Folders whose numbered lists are shown as steps (task pages).
+stepsIn: [tutorials, how-to]
+
+# Front matter keys allowed beyond title, summary, section, order, group, keywords and aliases.
+extraKeys: []
+
+# The sidebar's sections, in order. A page names its section in its front matter. A section may
+# have groups: each of its pages then names one as `group`. `icon` is one of: rocket, plug, play,
+# server, monitor, user, book, lightbulb, code, shield, download, settings,
+# sparkles.
+sections:
+  - id: tutorials
+    label: Get started
+    icon: rocket
+  - id: how-to
+    label: How to
+    groups:
+      - id: basics
+        label: Basics
+        icon: play
+      - id: admin
+        label: Administration
+        icon: settings
+  - id: reference
+    label: Reference
+    icon: book
+  - id: concepts
+    label: Concepts
+    icon: lightbulb
