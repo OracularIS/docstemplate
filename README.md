@@ -17,7 +17,6 @@ into each guide.
 | `docs/index.md` | The home page | Authors |
 | `docs/images/` | Screenshots and pictures | Authors |
 | `docs/guide.yml` | The guide's name, colours, logo and sidebar sections | Authors, rarely |
-| `docs/topics.json` | Stable links for the product's Help: `/go/<topic>/` | Authors, rarely |
 | `src/` | The site: layout, theme, search and the build checks | Theme maintainers only |
 | `next.config.mjs`, `source.config.ts`, `package.json` and the other files at the top | How the site is built | Theme maintainers only |
 | `.github/workflows/nextjs.yml` | GitHub's own Next.js Pages workflow, with Node 22 | Nobody |
@@ -181,21 +180,14 @@ publish runs.
 Push to `main`, or commit on GitHub. The **Deploy Next.js site to Pages** workflow under
 **Actions** builds the site and publishes it. A failed build changes nothing on the live site.
 
-## Help links: `topics.json`
+## Links from the product
 
-A product's **Help** and **?** buttons link to `https://oracularis.github.io/<guide>/go/<topic>/`,
-never to a page directly, so pages can be renamed without breaking older versions of the product.
-`docs/topics.json` says where each topic goes:
-
-```json
-{
-  "connection-server-url": "how-to/add-and-edit-connections#add-a-connection"
-}
-```
-
-A target is a page's path in `docs/` without `.md`, optionally with `#heading`, in lower case.
-The build fails on any other form, and if a topic points to a page or heading that does not exist. Never remove a
-topic a released product uses; point it somewhere else instead.
+A product's **Help** and **?** buttons link straight to a page and heading:
+`https://oracularis.github.io/<guide>/<section>/<page>/#<heading>`. The guide keeps no list of
+them: the links, and the check that they still work, belong to the product. So a page or heading
+that a released version of the product links to keeps its path and its heading text. To move one,
+add the new page first, let the product link to it, and remove the old one only once no version in
+use links to it.
 
 ## `guide.yml`
 
@@ -225,7 +217,6 @@ The build fails, and the live site stays as it was, when:
 - front matter is missing a field, has an unknown one, is too long, or names a section that is not in `guide.yml`;
 - a page of a section with groups names no group, or one the section does not have;
 - `hero` is not a PNG in `docs/`, or `start` names a page that does not exist;
-- a `topics.json` entry is not a plain page path, or points to a page or heading that does not exist;
 - an accent colour fails WCAG AA contrast;
 - the logo is not a plain SVG drawing in `docs/`;
 - `since` is not a version number in quotes;
@@ -248,7 +239,7 @@ served under the guide's address. Nothing is copied in the repository.
 | Another language | `oracularis.github.io/<guide>/<id>/<section>/<page>/` |
 | An older version in another language | `oracularis.github.io/<guide>/<language>/v/<version>/<section>/<page>/` |
 
-The current version never moves, so links from the product, `/go/<topic>/` included, keep working.
+The current version never moves, so links from the product keep working.
 
 ### Which build this is
 
@@ -329,7 +320,7 @@ Not built yet: the site reads its pages from `docs/` only. When a guide is trans
    it has one (an SVG in `docs/images/`).
 3. Replace the example pages in `docs/` with the product's own: `index.md`, then a first page in
    each section's folder. Change `start`, the sections and their groups to match, and add a
-   `hero` picture of the product when you have one. `topics.json` is optional.
+   `hero` picture of the product when you have one.
 4. In the repository's **Settings > Pages**, set **Source** to **GitHub Actions**.
 5. Push to `main`. When the workflow is green, the guide is live.
 6. Add it to `guides.json` in the `OracularIS/oracularis.github.io` repository, with its logo,
