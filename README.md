@@ -2,7 +2,7 @@
 
 The starting point for every Smart IS product guide on **https://oracularis.github.io/**: a
 static documentation site, built with [Fumadocs](https://fumadocs.dev) and published free by
-GitHub Pages, with the Smart IS look - the header reads "Smart IS / <product>" with the product's
+GitHub Pages, with the Smart IS look: the header reads "Smart IS / <product>" with the product's
 own logo, and the home page has a hero, **Start here** and a card for each part of the guide.
 
 `docs/` holds example pages that show every feature; replace them with the product's own. The
@@ -30,8 +30,8 @@ Authors only ever touch `docs/`.
    images and links.
 3. Choose **Commit changes**. The site is updated about two minutes later.
 
-If something on the page is broken - a link to a page or heading that does not exist, a missing
-image - the build stops, the live site stays as it was, and GitHub e-mails you the reason with the
+If something on the page is broken, such as a link to a page or heading that does not exist or a
+missing image, the build stops, the live site stays as it was, and GitHub e-mails you the reason with the
 file and line. Fix it and commit again.
 
 ## Write a page
@@ -196,7 +196,7 @@ use links to it.
 | `name` | The product name in the header and browser tab |
 | `description` | What the guide covers, for search engines and link previews |
 | `colors.light`, `colors.dark` | The accent colour (links, current page, buttons) in each theme, as `#rrggbb`. The build refuses a colour with less than 4.5:1 contrast (WCAG AA) |
-| `logo` | Optional: an SVG file in `docs/` shown in the header, after "Smart IS /", instead of the default mark. It must be a plain drawing - shapes, paths, gradients - and the build refuses anything else, such as scripts, animation, links or embedded content |
+| `logo` | Optional: an SVG file in `docs/` shown in the header, after "Smart IS /", instead of the default mark. It must be a plain drawing (shapes, paths, gradients), and the build refuses anything else, such as scripts, animation, links or embedded content |
 | `sections` | The sidebar's sections, in order: an `id` (a page's `section`), a `label`, an optional `icon` and optional `groups`. Each group has an `id` (a page's `group`), a `label` and an optional `icon`, and opens in the sidebar to its pages |
 | `hero` | Optional: a PNG in `docs/`, the picture on the home page; a `.dark.png` beside it is shown in dark mode |
 | `start` | Optional: up to four pages for the home page's **Start here**, by their path in `docs/` without `.md` |
